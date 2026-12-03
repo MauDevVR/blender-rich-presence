@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender Rich Presence — Instalación</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #181a1f;
+      --muted: #5a6270;
+      --border: #dfe3ea;
+      --accent: #e87d0d;
+      --accent-hover: #cf6b05;
+      --code-bg: #eef1f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --card: #1a1d24;
+        --text: #eef0f4;
+        --muted: #9ca3af;
+        --border: #2c313c;
+        --accent: #f08a24;
+        --accent-hover: #ff9c38;
+        --code-bg: #232732;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 2rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 2rem; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .badge {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+    h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    p, ol { margin: 0.5rem 0; }
+    ol { padding-left: 1.25rem; }
+    .drag-btn {
+      display: inline-block;
+      margin: 0.75rem 0 0.4rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      cursor: grab;
+    }
+    .drag-btn:hover { background: var(--accent-hover); }
+    .repo-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0;
+    }
+    code {
+      background: var(--code-bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+    button.copy-btn {
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    a.secondary { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.secondary:hover { text-decoration: underline; }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Blender Rich Presence</h1>
+      <p class="subtitle">Muestra tu proyecto, workspace y acción actual de Blender en tu perfil de Discord en tiempo real.</p>
+      <span class="badge">Versión v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux</span>
+    </header>
+
+    <section class="card">
+      <h2>1. Arrastrar y soltar en Blender (recomendado)</h2>
+      <p>Arrastra este botón directamente sobre la ventana abierta de Blender (__BLENDER_VERSION_MIN__ o superior) y confirma la instalación:</p>
+      <a
+        class="drag-btn"
+        draggable="true"
+        href="https://maudevvr.github.io/blender-rich-presence/repo/__ZIP_FILENAME__?repository=https%3A%2F%2Fmaudevvr.github.io%2Fblender-rich-presence%2Frepo%2Findex.json&amp;blender_version_min=__BLENDER_VERSION_MIN__&amp;platforms=windows-x64,windows-arm64,macos-arm64,macos-x64,linux-x64"
+      >
+        Arrastrar a Blender (__ZIP_FILENAME__)
+      </a>
+      <p class="subtitle">Blender pedirá tu confirmación antes de instalar y también registrará el repositorio remoto para futuras actualizaciones.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Repositorio remoto de extensiones (actualizaciones)</h2>
+      <p>Copia esta URL del repositorio <code>index.json</code>:</p>
+      <div class="repo-row">
+        <code id="repo-url">https://maudevvr.github.io/blender-rich-presence/repo/index.json</code>
+        <button class="copy-btn" type="button" id="copy-btn">Copiar URL</button>
+      </div>
+      <ol>
+        <li>Abre Blender y ve a <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.</li>
+        <li>Pulsa el icono de <strong>Repositories (+)</strong> y elige <strong>Add Remote Repository</strong>.</li>
+        <li>Pega la URL copiada arriba, guarda y busca <strong>Blender Rich Presence</strong> para instalar.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>3. Descarga manual</h2>
+      <p>Descarga el paquete comprimido e instálalo desde <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>:</p>
+      <div class="links">
+        <a class="secondary" href="./repo/__ZIP_FILENAME__" download>Descargar __ZIP_FILENAME__</a>
+        <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence/releases" target="_blank" rel="noopener">Ver GitHub Releases</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Configuración inicial de Discord</h2>
+      <p>Después de instalar la extensión, introduce tu <strong>Application ID</strong> en las preferencias del complemento y sube el logotipo oficial de Blender con el nombre <code>blender_logo</code> en tu Discord Developer Portal.</p>
+      <div class="links">
+        <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence#readme" target="_blank" rel="noopener">Leer guía completa en el README</a>
+      </div>
+    </section>
+
+    <footer>
+      Extensión comunitaria no oficial (GPL-3.0-or-later) desarrollada por <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>.
+      No afiliada ni respaldada por <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>.
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById("copy-btn");
+    const repoUrl = document.getElementById("repo-url").textContent;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(repoUrl);
+        btn.textContent = "Copiado";
+        setTimeout(() => { btn.textContent = "Copiar URL"; }, 2000);
+      } catch {
+        btn.textContent = "Copia manualmente";
+      }
+    });
+  </script>
+</body>
+</html>
