@@ -1,5 +1,7 @@
 # Blender Rich Presence
 
+[Español](README.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [Français](docs/README.fr.md) · [한국어](docs/README.ko.md) · [简体中文](docs/README.zh-CN.md)
+
 Extensión comunitaria no oficial para **Blender 4.2 LTS – 5.3** que muestra en tu perfil de Discord, en tiempo real, en qué proyecto estás trabajando y qué estás haciendo en Blender, junto con un botón **Install Me** para que otras personas puedan instalarla fácilmente.
 
 > **Aviso de marca:** Esta es una extensión de terceros desarrollada por la comunidad y **no** es un producto oficial de Blender Foundation. El nombre y logotipo de Blender pertenecen a [blender.org](https://www.blender.org).
