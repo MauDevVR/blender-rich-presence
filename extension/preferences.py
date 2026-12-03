@@ -1,6 +1,5 @@
 """Add-on preferences UI and settings extraction."""
-
-from __future__ import annotations
+# pyright: reportInvalidTypeForm=false
 
 from collections.abc import Callable
 
@@ -40,12 +39,12 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
         name="Enable Discord Rich Presence",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     private_mode: BoolProperty(
         name="Private mode",
         default=False,
         update=_notify_change,
-    )
+    )  # type: ignore
     language: EnumProperty(
         name="Language",
         items=[
@@ -54,53 +53,53 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
         ],
         default="ES",
         update=_notify_change,
-    )
+    )  # type: ignore
     show_project: BoolProperty(
         name="Project name",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_version: BoolProperty(
         name="Blender version",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_workspace: BoolProperty(
         name="Active workspace",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_action: BoolProperty(
         name="Current action",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_last_operation: BoolProperty(
         name="Last operation",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_elapsed_time: BoolProperty(
         name="Elapsed time",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     show_install_button: BoolProperty(
         name="'Install Me' button",
         default=True,
         update=_notify_change,
-    )
+    )  # type: ignore
     discord_app_id: StringProperty(
         name="Discord Application ID",
         default=DEFAULT_DISCORD_APP_ID,
         subtype="NONE",
         update=_notify_change,
-    )
+    )  # type: ignore
     install_button_url: StringProperty(
         name="'Install Me' URL",
         default=DEFAULT_INSTALL_URL,
         update=_notify_change,
-    )
+    )  # type: ignore
 
     def draw(self, _context: bpy.types.Context) -> None:
         layout = self.layout
