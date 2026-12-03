@@ -75,6 +75,7 @@ jobs:
           path: dist
 
   deploy-pages:
+    if: github.event_name != 'release'
     needs: build-and-test
     runs-on: ubuntu-latest
     environment:
