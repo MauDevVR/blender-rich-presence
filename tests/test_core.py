@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import sys
 import time
+import types
 from pathlib import Path
 from typing import Any, ClassVar
 
-# Allow importing the extension package directly without installing into site-packages
+# Allow importing pure-Python submodules from extension/ without loading extension/__init__.py (which imports bpy)
 ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+EXT_DIR = ROOT_DIR / "extension"
+if "extension" not in sys.modules:
+    pkg = types.ModuleType("extension")
+    pkg.__path__ = [str(EXT_DIR)]
+    sys.modules["extension"] = pkg
 
 from extension.rpc_client import DiscordRPCWorker
 from extension.state import (
