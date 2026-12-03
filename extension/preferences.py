@@ -89,12 +89,6 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
         default=True,
         update=_notify_change,
     )  # type: ignore
-    discord_app_id: StringProperty(
-        name="Discord Application ID",
-        default=DEFAULT_DISCORD_APP_ID,
-        subtype="NONE",
-        update=_notify_change,
-    )  # type: ignore
     install_button_url: StringProperty(
         name="'Install Me' URL",
         default=DEFAULT_INSTALL_URL,
@@ -110,10 +104,6 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
             warn.alert = True
             warn.label(text=tr(lang, "pref_warn_online"), icon="ERROR")
 
-        if not self.discord_app_id.strip():
-            info = layout.box()
-            info.label(text=tr(lang, "pref_warn_app_id"), icon="INFO")
-
         if self.show_install_button and not is_valid_https_url(self.install_button_url):
             url_warn = layout.box()
             url_warn.alert = True
@@ -126,7 +116,7 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
         general.prop(self, "language", text=tr(lang, "pref_language"))
         general.prop(self, "private_mode", text=tr(lang, "pref_private_mode"))
 
-        if not self.enabled or not self.discord_app_id.strip():
+        if not self.enabled:
             status_key, status_icon = "pref_status_disabled", "PAUSE"
         elif _is_connected_callback is not None and _is_connected_callback():
             status_key, status_icon = "pref_status_connected", "CHECKMARK"
@@ -151,7 +141,6 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
         # Discord config
         discord_box = layout.box()
         discord_box.label(text=tr(lang, "pref_discord"), icon="URL")
-        discord_box.prop(self, "discord_app_id", text=tr(lang, "pref_app_id"))
         discord_box.prop(self, "install_button_url", text=tr(lang, "pref_button_url"))
 
 
@@ -174,6 +163,6 @@ def get_settings(context: bpy.types.Context | None = None) -> PresenceSettings:
         show_elapsed_time=bool(p.show_elapsed_time),
         show_install_button=bool(p.show_install_button),
         language=str(p.language),
-        discord_app_id=str(p.discord_app_id).strip(),
+        discord_app_id=DEFAULT_DISCORD_APP_ID,
         install_button_url=str(p.install_button_url).strip(),
     )

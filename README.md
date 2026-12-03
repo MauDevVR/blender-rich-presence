@@ -39,11 +39,11 @@ Tienes tres formas de instalarla desde la página oficial de la extensión: **ht
 
 ---
 
-## Configurar Discord Developer Portal (opcional)
+## Configurar Discord Developer Portal (opcional para forks)
 
-La extensión **ya viene preconfigurada con un Application ID público por defecto** (`1578107221907345508`), por lo que funciona inmediatamente tras instalarla y activar el acceso en línea en Blender.
+La extensión **ya viene preconfigurada** con su Application ID integrado, por lo que funciona inmediatamente tras instalarla y activar el acceso en línea en Blender.
 
-Si prefieres usar tu propia aplicación en Discord o personalizar los assets:
+Si estás creando tu propio fork y quieres usar otra aplicación en Discord o personalizar los assets:
 
 1. Entra a [Discord Developer Portal](https://discord.com/developers/applications) e inicia sesión.
 2. Haz clic en **New Application**, ponle un nombre (por ejemplo, `Blender`) y acepta los términos.
@@ -53,9 +53,9 @@ Si prefieres usar tu propia aplicación en Discord o personalizar los assets:
    - Sube el logotipo de Blender (mínimo `512x512` px).
    - Ponle exactamente el nombre: **`blender_logo`** (en minúsculas).
    - Guarda los cambios. *(Discord puede tardar unos minutos en propagar la imagen).*
-6. Abre Blender y ve a `Edit > Preferences > Add-ons > Blender Rich Presence`:
-   - Pega tu **Application ID** en el campo correspondiente.
-   - Asegúrate de tener activado **Allow Online Access** en `Edit > Preferences > System > Network` si bloqueaste el acceso en línea globalmente.
+6. Actualiza `DEFAULT_DISCORD_APP_ID` en `extension/state.py` con tu **Application ID** y reconstruye el paquete con `python scripts/build.py`.
+
+En Blender, asegúrate también de tener activado **Allow Online Access** en `Edit > Preferences > System > Network` si bloqueaste el acceso en línea globalmente.
 
 > **Nota sobre el botón "Install Me":** Discord suele desactivar o no permitir hacer clic en los botones de tu *propio* perfil cuando te miras a ti mismo. Pide a un amigo o compruébalo desde otra cuenta para ver el botón funcionando normalmente.
 
@@ -69,7 +69,7 @@ En `Edit > Preferences > Add-ons > Blender Rich Presence` puedes configurar:
 - **Modo privado:** oculta el nombre del archivo `.blend`.
 - Elegir qué campos mostrar (proyecto, versión, workspace, acción/modo, última operación, tiempo transcurrido y botón `"Install Me"`).
 - Idioma de los textos en Discord y en las preferencias (**Español** / **English**).
-- **Application ID** de Discord y **URL** personalizada (`https://...`) del botón.
+- **URL** personalizada (`https://...`) del botón `"Install Me"`.
 
 ---
 
