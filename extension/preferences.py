@@ -8,7 +8,12 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 
 from .i18n import tr
-from .state import DEFAULT_INSTALL_URL, PresenceSettings, is_valid_https_url
+from .state import (
+    DEFAULT_DISCORD_APP_ID,
+    DEFAULT_INSTALL_URL,
+    PresenceSettings,
+    is_valid_https_url,
+)
 
 _on_change_callback: Callable[[], None] | None = None
 _is_connected_callback: Callable[[], bool] | None = None
@@ -87,7 +92,7 @@ class BlenderRichPresencePreferences(bpy.types.AddonPreferences):
     )
     discord_app_id: StringProperty(
         name="Discord Application ID",
-        default="",
+        default=DEFAULT_DISCORD_APP_ID,
         subtype="NONE",
         update=_notify_change,
     )

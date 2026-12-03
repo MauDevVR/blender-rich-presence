@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from .i18n import tr, tr_mode, tr_operator
 
 LARGE_IMAGE_KEY = "blender_logo"
+DEFAULT_DISCORD_APP_ID = "1578107221907345508"
 DEFAULT_INSTALL_URL = "https://maudevvr.github.io/blender-rich-presence/"
 INSTALL_BUTTON_LABEL = "Install Me"
 
@@ -57,7 +58,7 @@ class PresenceSettings:
     show_elapsed_time: bool = True
     show_install_button: bool = True
     language: str = "ES"
-    discord_app_id: str = ""
+    discord_app_id: str = DEFAULT_DISCORD_APP_ID
     install_button_url: str = DEFAULT_INSTALL_URL
 
 

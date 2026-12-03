@@ -39,9 +39,11 @@ Tienes tres formas de instalarla desde la página oficial de la extensión: **ht
 
 ---
 
-## Configurar Discord Developer Portal (obligatorio para mostrar el logo)
+## Configurar Discord Developer Portal (opcional)
 
-Discord Rich Presence requiere un **Application ID** y el asset de imagen configurado en tu aplicación de Discord:
+La extensión **ya viene preconfigurada con un Application ID público por defecto** (`1578107221907345508`), por lo que funciona inmediatamente tras instalarla y activar el acceso en línea en Blender.
+
+Si prefieres usar tu propia aplicación en Discord o personalizar los assets:
 
 1. Entra a [Discord Developer Portal](https://discord.com/developers/applications) e inicia sesión.
 2. Haz clic en **New Application**, ponle un nombre (por ejemplo, `Blender`) y acepta los términos.
