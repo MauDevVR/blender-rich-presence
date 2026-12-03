@@ -38,8 +38,24 @@
     }
     main { max-width: 780px; margin: 0 auto; }
     header { margin-bottom: 2rem; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
     h1 { margin: 0 0 0.4rem; font-size: 2rem; }
     .subtitle { color: var(--muted); margin: 0; }
+    .lang-select {
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
     .badge {
       display: inline-block;
       margin-top: 0.75rem;
@@ -108,73 +124,283 @@
 <body>
   <main>
     <header>
-      <h1>Blender Rich Presence</h1>
-      <p class="subtitle">Muestra tu proyecto, workspace y acción actual de Blender en tu perfil de Discord en tiempo real.</p>
-      <span class="badge">Versión v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux</span>
+      <div class="header-top">
+        <div>
+          <h1>Blender Rich Presence</h1>
+          <p class="subtitle" data-i18n="subtitle">Muestra tu proyecto, workspace y acción actual de Blender en tu perfil de Discord en tiempo real.</p>
+        </div>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="fr">Français</option>
+          <option value="ko">한국어</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+      </div>
+      <span class="badge" data-i18n="badge">Versión v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux</span>
     </header>
 
     <section class="card">
-      <h2>1. Arrastrar y soltar en Blender (recomendado)</h2>
-      <p>Arrastra este botón directamente sobre la ventana abierta de Blender (__BLENDER_VERSION_MIN__ o superior) y confirma la instalación:</p>
+      <h2 data-i18n="drag_title">1. Arrastrar y soltar en Blender (recomendado)</h2>
+      <p data-i18n="drag_desc">Arrastra este botón directamente sobre la ventana abierta de Blender (__BLENDER_VERSION_MIN__ o superior) y confirma la instalación:</p>
       <a
         class="drag-btn"
         draggable="true"
+        data-i18n="drag_btn"
         href="https://maudevvr.github.io/blender-rich-presence/repo/__ZIP_FILENAME__?repository=https%3A%2F%2Fmaudevvr.github.io%2Fblender-rich-presence%2Frepo%2Findex.json&amp;blender_version_min=__BLENDER_VERSION_MIN__&amp;platforms=windows-x64,windows-arm64,macos-arm64,macos-x64,linux-x64"
       >
         Arrastrar a Blender (__ZIP_FILENAME__)
       </a>
-      <p class="subtitle">Blender pedirá tu confirmación antes de instalar y también registrará el repositorio remoto para futuras actualizaciones.</p>
+      <p class="subtitle" data-i18n="drag_note">Blender pedirá tu confirmación antes de instalar y también registrará el repositorio remoto para futuras actualizaciones.</p>
     </section>
 
     <section class="card">
-      <h2>2. Repositorio remoto de extensiones (actualizaciones)</h2>
-      <p>Copia esta URL del repositorio <code>index.json</code>:</p>
+      <h2 data-i18n="repo_title">2. Repositorio remoto de extensiones (actualizaciones)</h2>
+      <p data-i18n="repo_desc">Copia esta URL del repositorio <code>index.json</code>:</p>
       <div class="repo-row">
         <code id="repo-url">https://maudevvr.github.io/blender-rich-presence/repo/index.json</code>
-        <button class="copy-btn" type="button" id="copy-btn">Copiar URL</button>
+        <button class="copy-btn" type="button" id="copy-btn" data-i18n="copy_btn">Copiar URL</button>
       </div>
       <ol>
-        <li>Abre Blender y ve a <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.</li>
-        <li>Pulsa el icono de <strong>Repositories (+)</strong> y elige <strong>Add Remote Repository</strong>.</li>
-        <li>Pega la URL copiada arriba, guarda y busca <strong>Blender Rich Presence</strong> para instalar.</li>
+        <li data-i18n="repo_step1">Abre Blender y ve a <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.</li>
+        <li data-i18n="repo_step2">Pulsa el icono de <strong>Repositories (+)</strong> y elige <strong>Add Remote Repository</strong>.</li>
+        <li data-i18n="repo_step3">Pega la URL copiada arriba, guarda y busca <strong>Blender Rich Presence</strong> para instalar.</li>
       </ol>
     </section>
 
     <section class="card">
-      <h2>3. Descarga manual</h2>
-      <p>Descarga el paquete comprimido e instálalo desde <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>:</p>
+      <h2 data-i18n="manual_title">3. Descarga manual</h2>
+      <p data-i18n="manual_desc">Descarga el paquete comprimido e instálalo desde <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>:</p>
       <div class="links">
-        <a class="secondary" href="./repo/__ZIP_FILENAME__" download>Descargar __ZIP_FILENAME__</a>
-        <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence/releases" target="_blank" rel="noopener">Ver GitHub Releases</a>
+        <a class="secondary" href="./repo/__ZIP_FILENAME__" download data-i18n="download_zip">Descargar __ZIP_FILENAME__</a>
+        <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence/releases" target="_blank" rel="noopener" data-i18n="view_releases">Ver GitHub Releases</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Configuración de Discord</h2>
-      <p>La extensión ya viene preconfigurada para funcionar nada más instalarla (solo asegúrate de tener <strong>Allow Online Access</strong> activo en Blender). Si desarrollas un fork propio, puedes ajustar <code>DEFAULT_DISCORD_APP_ID</code> en <code>extension/state.py</code> y subir el logotipo oficial de Blender como <code>blender_logo</code> en tu Discord Developer Portal.</p>
+      <h2 data-i18n="discord_title">Configuración de Discord</h2>
+      <p data-i18n="discord_desc">La extensión ya viene preconfigurada para funcionar nada más instalarla (solo asegúrate de tener <strong>Allow Online Access</strong> activo en Blender). Si desarrollas un fork propio, puedes ajustar <code>DEFAULT_DISCORD_APP_ID</code> en <code>extension/state.py</code> y subir el logotipo oficial de Blender como <code>blender_logo</code> en tu Discord Developer Portal.</p>
       <div class="links">
-        <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence#readme" target="_blank" rel="noopener">Leer guía completa en el README</a>
+        <a id="readme-link" class="secondary" href="https://github.com/MauDevVR/blender-rich-presence/blob/main/README.md" target="_blank" rel="noopener" data-i18n="readme_link">Leer guía completa en el README</a>
       </div>
     </section>
 
-    <footer>
+    <footer data-i18n="footer">
       Extensión comunitaria no oficial (GPL-3.0-or-later) desarrollada por <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>.
       No afiliada ni respaldada por <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>.
     </footer>
   </main>
 
   <script>
-    const btn = document.getElementById("copy-btn");
+    const TRANSLATIONS = {
+      es: {
+        title: "Blender Rich Presence — Instalación",
+        readme: "README.md",
+        subtitle: "Muestra tu proyecto, workspace y acción actual de Blender en tu perfil de Discord en tiempo real.",
+        badge: "Versión v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. Arrastrar y soltar en Blender (recomendado)",
+        drag_desc: "Arrastra este botón directamente sobre la ventana abierta de Blender (__BLENDER_VERSION_MIN__ o superior) y confirma la instalación:",
+        drag_btn: "Arrastrar a Blender (__ZIP_FILENAME__)",
+        drag_note: "Blender pedirá tu confirmación antes de instalar y también registrará el repositorio remoto para futuras actualizaciones.",
+        repo_title: "2. Repositorio remoto de extensiones (actualizaciones)",
+        repo_desc: "Copia esta URL del repositorio <code>index.json</code>:",
+        copy_btn: "Copiar URL",
+        copied: "Copiado",
+        copy_err: "Copia manualmente",
+        repo_step1: "Abre Blender y ve a <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.",
+        repo_step2: "Pulsa el icono de <strong>Repositories (+)</strong> y elige <strong>Add Remote Repository</strong>.",
+        repo_step3: "Pega la URL copiada arriba, guarda y busca <strong>Blender Rich Presence</strong> para instalar.",
+        manual_title: "3. Descarga manual",
+        manual_desc: "Descarga el paquete comprimido e instálalo desde <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>:",
+        download_zip: "Descargar __ZIP_FILENAME__",
+        view_releases: "Ver GitHub Releases",
+        discord_title: "Configuración de Discord",
+        discord_desc: "La extensión ya viene preconfigurada para funcionar nada más instalarla (solo asegúrate de tener <strong>Allow Online Access</strong> activo en Blender). Si desarrollas un fork propio, puedes ajustar <code>DEFAULT_DISCORD_APP_ID</code> en <code>extension/state.py</code> y subir el logotipo oficial de Blender como <code>blender_logo</code> en tu Discord Developer Portal.",
+        readme_link: "Leer guía completa en el README",
+        footer: 'Extensión comunitaria no oficial (GPL-3.0-or-later) desarrollada por <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>. No afiliada ni respaldada por <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>.'
+      },
+      en: {
+        title: "Blender Rich Presence — Install",
+        readme: "docs/README.en.md",
+        subtitle: "Show your active Blender project, workspace, and real-time activity on your Discord profile.",
+        badge: "Version v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. Drag and drop into Blender (recommended)",
+        drag_desc: "Drag this button directly onto your open Blender window (__BLENDER_VERSION_MIN__ or newer) and confirm installation:",
+        drag_btn: "Drag to Blender (__ZIP_FILENAME__)",
+        drag_note: "Blender will ask for confirmation before installing and will also register the remote repository for future updates.",
+        repo_title: "2. Remote extension repository (automatic updates)",
+        repo_desc: "Copy this <code>index.json</code> repository URL:",
+        copy_btn: "Copy URL",
+        copied: "Copied",
+        copy_err: "Copy manually",
+        repo_step1: "Open Blender and go to <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.",
+        repo_step2: "Click the <strong>Repositories (+)</strong> icon and choose <strong>Add Remote Repository</strong>.",
+        repo_step3: "Paste the URL copied above, save, and search for <strong>Blender Rich Presence</strong> to install.",
+        manual_title: "3. Manual download",
+        manual_desc: "Download the compressed package and install it via <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>:",
+        download_zip: "Download __ZIP_FILENAME__",
+        view_releases: "View GitHub Releases",
+        discord_title: "Discord Setup",
+        discord_desc: "The extension comes preconfigured to work out of the box (just make sure <strong>Allow Online Access</strong> is enabled in Blender). If you maintain your own fork, you can set <code>DEFAULT_DISCORD_APP_ID</code> in <code>extension/state.py</code> and upload the official Blender logo as <code>blender_logo</code> in your Discord Developer Portal.",
+        readme_link: "Read the full guide in the README",
+        footer: 'Unofficial community extension (GPL-3.0-or-later) developed by <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>. Not affiliated with or endorsed by <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>.'
+      },
+      ja: {
+        title: "Blender Rich Presence — インストール",
+        readme: "docs/README.ja.md",
+        subtitle: "作業中の Blender プロジェクト、ワークスペース、リアルタイムの操作状況を Discord プロフィールに表示します。",
+        badge: "バージョン v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. Blender へドラッグ＆ドロップ（推奨）",
+        drag_desc: "このボタンを開いている Blender（__BLENDER_VERSION_MIN__ 以降）のウィンドウに直接ドラッグし、インストールを確認してください：",
+        drag_btn: "Blender にドラッグ (__ZIP_FILENAME__)",
+        drag_note: "Blender がインストール前に確認を求め、今後の自動更新用にリモートリポジトリも登録します。",
+        repo_title: "2. リモート拡張機能リポジトリ（自動更新）",
+        repo_desc: "この <code>index.json</code> リポジトリ URL をコピーしてください：",
+        copy_btn: "URL をコピー",
+        copied: "コピーしました",
+        copy_err: "手動でコピーしてください",
+        repo_step1: "Blender を開き、<strong>Edit &gt; Preferences &gt; Get Extensions</strong> に移動します。",
+        repo_step2: "<strong>Repositories (+)</strong> アイコンをクリックし、<strong>Add Remote Repository</strong> を選択します。",
+        repo_step3: "上の URL を貼り付けて保存し、<strong>Blender Rich Presence</strong> を検索してインストールします。",
+        manual_title: "3. 手動ダウンロード",
+        manual_desc: "圧縮パッケージをダウンロードし、<strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong> からインストールします：",
+        download_zip: "__ZIP_FILENAME__ をダウンロード",
+        view_releases: "GitHub Releases を見る",
+        discord_title: "Discord の設定",
+        discord_desc: "拡張機能はインストール後すぐに動作するよう事前設定されています（Blender で <strong>Allow Online Access</strong> が有効になっていることを確認してください）。独自のフォークを作成する場合は、<code>extension/state.py</code> の <code>DEFAULT_DISCORD_APP_ID</code> を変更し、Discord Developer Portal に公式 Blender ロゴを <code>blender_logo</code> としてアップロードできます。",
+        readme_link: "README で完全なガイドを読む",
+        footer: '<a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a> による非公式コミュニティ拡張機能（GPL-3.0-or-later）。<a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a> とは提携・公式承認されていません。'
+      },
+      fr: {
+        title: "Blender Rich Presence — Installation",
+        readme: "docs/README.fr.md",
+        subtitle: "Affichez en temps réel votre projet, workspace et activité Blender sur votre profil Discord.",
+        badge: "Version v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. Glisser-déposer dans Blender (recommandé)",
+        drag_desc: "Faites glisser ce bouton directement sur votre fenêtre Blender ouverte (__BLENDER_VERSION_MIN__ ou supérieur) et confirmez l'installation :",
+        drag_btn: "Glisser vers Blender (__ZIP_FILENAME__)",
+        drag_note: "Blender demandera confirmation avant d'installer et enregistrera également le dépôt distant pour les futures mises à jour.",
+        repo_title: "2. Dépôt d'extensions distant (mises à jour)",
+        repo_desc: "Copiez cette URL du dépôt <code>index.json</code> :",
+        copy_btn: "Copier l'URL",
+        copied: "Copié",
+        copy_err: "Copiez manuellement",
+        repo_step1: "Ouvrez Blender et allez dans <strong>Edit &gt; Preferences &gt; Get Extensions</strong>.",
+        repo_step2: "Cliquez sur l'icône <strong>Repositories (+)</strong> puis choisissez <strong>Add Remote Repository</strong>.",
+        repo_step3: "Collez l'URL copiée ci-dessus, enregistrez et recherchez <strong>Blender Rich Presence</strong> pour l'installer.",
+        manual_title: "3. Téléchargement manuel",
+        manual_desc: "Téléchargez l'archive compressée et installez-la depuis <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong> :",
+        download_zip: "Télécharger __ZIP_FILENAME__",
+        view_releases: "Voir GitHub Releases",
+        discord_title: "Configuration de Discord",
+        discord_desc: "L'extension est déjà préconfigurée pour fonctionner dès l'installation (assurez-vous simplement que <strong>Allow Online Access</strong> est activé dans Blender). Si vous créez votre propre fork, vous pouvez ajuster <code>DEFAULT_DISCORD_APP_ID</code> dans <code>extension/state.py</code> et importer le logo officiel de Blender sous le nom <code>blender_logo</code> dans votre Discord Developer Portal.",
+        readme_link: "Lire le guide complet dans le README",
+        footer: 'Extension communautaire non officielle (GPL-3.0-or-later) développée par <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>. Non affiliée ni approuvée par <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>.'
+      },
+      ko: {
+        title: "Blender Rich Presence — 설치",
+        readme: "docs/README.ko.md",
+        subtitle: "Blender 프로젝트, 워크스페이스 및 실시간 작업 상태를 Discord 프로필에 표시합니다.",
+        badge: "버전 v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. Blender로 드래그 앤 드롭(권장)",
+        drag_desc: "이 버튼을 열려 있는 Blender 창(__BLENDER_VERSION_MIN__ 이상)으로 직접 드래그하고 설치를 확인하세요:",
+        drag_btn: "Blender로 드래그 (__ZIP_FILENAME__)",
+        drag_note: "Blender가 설치 전 확인을 요청하며 향후 업데이트를 위해 원격 저장소도 등록합니다.",
+        repo_title: "2. 원격 확장 저장소(자동 업데이트)",
+        repo_desc: "이 <code>index.json</code> 저장소 URL을 복사하세요:",
+        copy_btn: "URL 복사",
+        copied: "복사됨",
+        copy_err: "직접 복사하세요",
+        repo_step1: "Blender를 열고 <strong>Edit &gt; Preferences &gt; Get Extensions</strong>로 이동합니다.",
+        repo_step2: "<strong>Repositories (+)</strong> 아이콘을 누르고 <strong>Add Remote Repository</strong>를 선택합니다.",
+        repo_step3: "위에서 복사한 URL을 붙여넣고 저장한 뒤 <strong>Blender Rich Presence</strong>를 검색하여 설치합니다.",
+        manual_title: "3. 수동 다운로드",
+        manual_desc: "압축 패키지를 다운로드하고 <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong>에서 설치하세요:",
+        download_zip: "__ZIP_FILENAME__ 다운로드",
+        view_releases: "GitHub Releases 보기",
+        discord_title: "Discord 설정",
+        discord_desc: "이 확장 프로그램은 설치 직후 바로 작동하도록 미리 설정되어 있습니다(Blender에서 <strong>Allow Online Access</strong>가 활성화되어 있는지 확인하세요). 직접 포크를 만드는 경우 <code>extension/state.py</code>의 <code>DEFAULT_DISCORD_APP_ID</code>를 수정하고 Discord Developer Portal에 공식 Blender 로고를 <code>blender_logo</code>로 업로드할 수 있습니다.",
+        readme_link: "README에서 전체 가이드 읽기",
+        footer: '<a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a>가 개발한 비공식 커뮤니티 확장 프로그램(GPL-3.0-or-later)이며 <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a>과 제휴하거나 보증받지 않았습니다.'
+      },
+      "zh-CN": {
+        title: "Blender Rich Presence — 安装",
+        readme: "docs/README.zh-CN.md",
+        subtitle: "在 Discord 个人资料中实时显示当前 Blender 项目、工作区与操作状态。",
+        badge: "版本 v__VERSION__ · Blender __BLENDER_VERSION_MIN__ – 5.3 · Windows / macOS / Linux",
+        drag_title: "1. 拖拽安装到 Blender（推荐）",
+        drag_desc: "将此按钮直接拖入已打开的 Blender（__BLENDER_VERSION_MIN__ 或更高版本）窗口中并确认安装：",
+        drag_btn: "拖入 Blender (__ZIP_FILENAME__)",
+        drag_note: "Blender 会在安装前请求确认，并同时注册远程仓库以便接收后续更新。",
+        repo_title: "2. 远程扩展仓库（自动更新）",
+        repo_desc: "复制下方的 <code>index.json</code> 仓库地址：",
+        copy_btn: "复制 URL",
+        copied: "已复制",
+        copy_err: "请手动复制",
+        repo_step1: "打开 Blender，前往 <strong>Edit &gt; Preferences &gt; Get Extensions</strong>。",
+        repo_step2: "点击 <strong>Repositories (+)</strong> 图标并选择 <strong>Add Remote Repository</strong>。",
+        repo_step3: "粘贴上方复制的 URL 并保存，搜索 <strong>Blender Rich Presence</strong> 安装即可。",
+        manual_title: "3. 手动下载",
+        manual_desc: "下载压缩包并通过 <strong>Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk...</strong> 安装：",
+        download_zip: "下载 __ZIP_FILENAME__",
+        view_releases: "查看 GitHub Releases",
+        discord_title: "Discord 配置",
+        discord_desc: "本扩展已完成预配置，安装后即可直接使用（请确保在 Blender 中启用了 <strong>Allow Online Access</strong>）。如果你需要自行 Fork，可在 <code>extension/state.py</code> 中修改 <code>DEFAULT_DISCORD_APP_ID</code>，并在 Discord Developer Portal 上传名为 <code>blender_logo</code> 的官方 Blender 标志。",
+        readme_link: "在 README 中阅读完整指南",
+        footer: '由 <a class="secondary" href="https://github.com/MauDevVR/blender-rich-presence" target="_blank" rel="noopener">MauDevVR</a> 开发的非官方社区扩展（GPL-3.0-or-later），与 <a class="secondary" href="https://www.blender.org" target="_blank" rel="noopener">Blender Foundation</a> 无关且未获其背书。'
+      }
+    };
+
+    function detectLang() {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param && TRANSLATIONS[param]) return param;
+      try {
+        const saved = localStorage.getItem("brp_lang");
+        if (saved && TRANSLATIONS[saved]) return saved;
+      } catch {}
+      const nav = (navigator.language || "es").toLowerCase();
+      if (nav.startsWith("zh")) return "zh-CN";
+      const short = nav.split("-")[0];
+      return TRANSLATIONS[short] ? short : "es";
+    }
+
+    let currentLang = detectLang();
+    const select = document.getElementById("lang-select");
+    const readmeLink = document.getElementById("readme-link");
+    const copyBtn = document.getElementById("copy-btn");
     const repoUrl = document.getElementById("repo-url").textContent;
-    btn.addEventListener("click", async () => {
+
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.es;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      select.value = lang;
+      readmeLink.href = "https://github.com/MauDevVR/blender-rich-presence/blob/main/" + t.readme;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
+      });
+    }
+
+    select.addEventListener("change", () => {
+      applyLang(select.value);
+      try { localStorage.setItem("brp_lang", select.value); } catch {}
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
       try {
         await navigator.clipboard.writeText(repoUrl);
-        btn.textContent = "Copiado";
-        setTimeout(() => { btn.textContent = "Copiar URL"; }, 2000);
+        copyBtn.textContent = t.copied;
+        setTimeout(() => { copyBtn.textContent = t.copy_btn; }, 2000);
       } catch {
-        btn.textContent = "Copia manualmente";
+        copyBtn.textContent = t.copy_err;
       }
     });
+
+    applyLang(currentLang);
   </script>
 </body>
 </html>
