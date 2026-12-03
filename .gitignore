@@ -1,0 +1,25 @@
+# Virtual environment & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+
+# Blender files & backups
+*.blend
+*.blend1
+*.blend2
+*.blend@
+
+# Build outputs & OS files
+dist/
+build/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
